@@ -1,16 +1,16 @@
 import { store, DEMO } from "./store.js";
 
-const W = [["Mission fit", .25], ["Geography", .15], ["Award size", .10], ["Chance of award", .20], ["Time to apply", .10], ["Relationship", .10], ["Reporting burden", .10]];
+const W = [["Product fit", .25], ["Geography", .15], ["Award size", .10], ["Eligibility certainty", .20], ["Time to apply", .10], ["Relationship", .10], ["Repayment or reporting burden", .10]];
 const STATUSES = ["Not started", "Researching cycle", "In progress", "Submitted", "Awarded", "Declined", "Passed", "Active relationship"];
 const OPEN = ["Not started", "Researching cycle", "In progress", "Active relationship"];
-const ORG = { name: "DIG LIFE (Dreamz Into Goals)", ein: "86-3890729", who: "Eric Oba Totton", email: "DIGOUTREACH@dreamzintogoals.org", phone: "877.350.7140", addr: "65 Pine Ave #417, Long Beach, CA 90802" };
+const ORG = { name: "JOBA Unlimited LLC", ein: "[CONFIRM EIN]", who: "Eric Oba Totton", email: "jobaunlimited@gmail.com", phone: "[CONFIRM phone]", addr: "[CONFIRM address], Oklahoma" };
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const iso = d => d.toISOString().slice(0, 10);
 const days = d => d ? Math.round((new Date(d + "T00:00:00") - today) / 864e5) : null;
 const addDays = n => { const d = new Date(today); d.setDate(d.getDate() + n); return iso(d); };
-const W2 = [["Mission and program fit", 25], ["Geographic fit", 15], ["Allowable expenses", 20], ["Award size and budget fit", 10], ["Competitiveness (evidence)", 10], ["Application effort and readiness", 10], ["Funder relationship", 5], ["Reporting burden", 5]];
+const W2 = [["Product and division fit", 25], ["Geographic fit", 15], ["Allowable use of funds", 20], ["Award size and budget fit", 10], ["Eligibility and traction fit (revenue, years)", 10], ["Application effort and readiness", 10], ["Funder relationship", 5], ["Repayment or reporting burden", 5]];
 const fitV2Of = fs => { let t = 0, w = 0; (fs || []).forEach((f, i) => { const r = Number(f && f.rating); if (r >= 1 && W2[i]) { t += r / 5 * W2[i][1]; w += W2[i][1]; } }); return w ? Math.round(t / w * 100) : null; };
 const scoreOf = x => (x.fitV2 != null && !isNaN(Number(x.fitV2))) ? Math.round(Number(x.fitV2)) : score(x.s);
 const score = s => Math.round(W.reduce((a, [, w], i) => a + w * (Number((s || [])[i]) || 0), 0) / 5 * 100);
@@ -93,9 +93,10 @@ function fillFilters() {
   $("ftype").innerHTML = `<option value="">All funder types</option>` + types.map(t => `<option value="${t}">${t} (${g.filter(x => grp(x) === t).length})</option>`).join("");
   ["fowner", "fstatus", "ftype"].forEach((i, k) => $(i).value = keep[k]);
 }
-const TRACKS = ["Grant", "Corporate sponsorship", "Loan or financing", "Fundraising campaign", "In-kind program", "Government or school contract", "Capacity building", "Strategic partnership"];
-const trackOf = x => x.track === "School partnership" ? "Government or school contract" : (x.track || "Grant");
-const inTrackView = (x, v) => v === "all" || (!v ? ["Grant", "Corporate sponsorship"].includes(trackOf(x)) : trackOf(x) === v);
+const TRACKS = ["Small-business grant", "Loan or financing", "Creative or product funding", "School or district licensing", "Corporate or retail partnership", "Accelerator or incubator", "Certification and supplier diversity"];
+const LEGACY_TRACK = { "Grant": "Small-business grant", "Corporate sponsorship": "Corporate or retail partnership", "Strategic partnership": "Corporate or retail partnership", "Government or school contract": "School or district licensing", "School partnership": "School or district licensing", "Capacity building": "Accelerator or incubator", "In-kind program": "Accelerator or incubator", "Fundraising campaign": "Corporate or retail partnership" };
+const trackOf = x => LEGACY_TRACK[x.track] || x.track || "Small-business grant";
+const inTrackView = (x, v) => v === "all" || (!v ? trackOf(x) !== "Certification and supplier diversity" : trackOf(x) === v);
 const ELIG = ["Eligible", "Needs verification", "Ineligible", "Closed"];
 const eligOf = x => x.elig || "Needs verification";
 const blocked = x => x.elig === "Ineligible" || x.elig === "Closed" || x.dateKind === "Closed";
@@ -110,7 +111,7 @@ function renderPipeline() {
   const k = S.sortKey, d = S.sortDir; $("fsort").value = ["score", "deadline", "max", "name", "status", "assignee"].includes(k) ? k : "score";
   g.sort((a, b) => { if (k === "deadline") { const A = a.deadline || "9999", B = b.deadline || "9999"; return A.localeCompare(B) * d; } const A = a[k] ?? "", B = b[k] ?? ""; return (typeof A === "number" && typeof B === "number" ? A - B : String(A).localeCompare(String(B))) * d; });
   if (fv === "deadline") g.sort((a, b) => a.deadline.localeCompare(b.deadline));
-  $("rows").innerHTML = g.map(x => `<tr><td data-label="Funder"><button class="lnk" data-open="${esc(x.id)}">${esc(x.name)}</button><small>${esc(x.cat || "")} · ${esc(grp(x))} · ${esc(mkt(x).join(" + "))}</small><small>${eligPill(x)} ${checkedLine(x)}</small>${!["Grant", "Corporate sponsorship"].includes(trackOf(x)) ? `<small><span class="pill p-mid">${esc(trackOf(x))}</span></small>` : ""}${x.decision ? `<small><span class="pill ${x.decision === "Pursue" ? "p-good" : x.decision === "Hold" ? "p-mid" : "p-low"}">${esc(x.decision)}</span>${x.internalDeadline ? " internal deadline " + esc(x.internalDeadline) : ""}</small>` : ""}${x.nextAction ? `<small><b>Next:</b> ${esc(x.nextAction)}${x.nextDate ? " by " + esc(x.nextDate) : ""}</small>` : ""}</td><td data-label="Fit">${pill(x.score)}<small>${x.fitV2 != null && !isNaN(Number(x.fitV2)) ? "V2 score" : "Original score"}${blocked(x) ? " · not counted" : ""}</small></td><td data-label="Award or cap">${esc(x.range || "Not listed")}</td><td data-label="Status">${esc(x.status)}</td><td data-label="Owner">${esc(nameOf(x.assignee) || "Unassigned")}</td><td data-label="Deadline">${esc(x.deadline || "Date unknown")}<small>Date: ${esc(x.deadline ? (x.dateKind || "not marked") : (x.dateKind === "Closed" ? "Closed" : "unknown or rolling"))}${x.deadline && x.dateKind === "Expected" ? " (expected, not confirmed)" : ""}</small></td></tr>`).join("");
+  $("rows").innerHTML = g.map(x => `<tr><td data-label="Funder"><button class="lnk" data-open="${esc(x.id)}">${esc(x.name)}</button><small>${esc(x.cat || "")} · ${esc(grp(x))} · ${esc(mkt(x).join(" + "))}</small><small>${eligPill(x)} ${checkedLine(x)}</small>${trackOf(x) !== "Small-business grant" ? `<small><span class="pill p-mid">${esc(trackOf(x))}</span></small>` : ""}${x.decision ? `<small><span class="pill ${x.decision === "Pursue" ? "p-good" : x.decision === "Hold" ? "p-mid" : "p-low"}">${esc(x.decision)}</span>${x.internalDeadline ? " internal deadline " + esc(x.internalDeadline) : ""}</small>` : ""}${x.nextAction ? `<small><b>Next:</b> ${esc(x.nextAction)}${x.nextDate ? " by " + esc(x.nextDate) : ""}</small>` : ""}</td><td data-label="Fit">${pill(x.score)}<small>${x.fitV2 != null && !isNaN(Number(x.fitV2)) ? "V2 score" : "Original score"}${blocked(x) ? " · not counted" : ""}</small></td><td data-label="Award or cap">${esc(x.range || "Not listed")}</td><td data-label="Status">${esc(x.status)}</td><td data-label="Owner">${esc(nameOf(x.assignee) || "Unassigned")}</td><td data-label="Deadline">${esc(x.deadline || "Date unknown")}<small>Date: ${esc(x.deadline ? (x.dateKind || "not marked") : (x.dateKind === "Closed" ? "Closed" : "unknown or rolling"))}${x.deadline && x.dateKind === "Expected" ? " (expected, not confirmed)" : ""}</small></td></tr>`).join("");
   const nf = [fo, fs, ft, fv, $("ftrack").value, $("felig").value, q].filter(Boolean).length; $("nfilt").textContent = nf ? "(" + nf + " active)" : ""; $("clearall").disabled = !nf;
   $("pcount").textContent = g.length + " of " + S.grants.length + " shown" + (S.market ? " (" + S.market + ")" : "") + (nf ? ", " + nf + " filter" + (nf > 1 ? "s" : "") + " on" : "");
 }
@@ -174,7 +175,7 @@ function renderAll() { if (!S.me) return; renderMine(); fillFilters(); renderPip
 
 
 /* ---------- funding gap tracker ---------- */
-const BUDGET0 = [["app", "App development and upgrades", 22000], ["host", "Hosting, security and maintenance", 7500], ["game", "Board game development and printing", 10000], ["sess", "Student sessions and materials", 12000], ["ment", "Mentors and facilitators", 10000], ["dev", "Student devices and classroom technology", 12000], ["eval", "Evaluation and reporting", 4500], ["mkt", "Marketing and outreach", 3000], ["coord", "Program coordination", 4000]];
+const BUDGET0 = [["pub", "Publishing and books", 0], ["game", "Games (Life Literacy: Game of Dreamz)", 0], ["luma", "Luma Life Spa", 0], ["ops", "General operations", 0]];
 const budgetLines = () => { const m = S.meta.find(x => x.id === "budget"); return (m && m.lines && m.lines.length ? m.lines : BUDGET0.map(([id, name, amount]) => ({ id, name, amount }))); };
 const usd = n => "$" + Math.round(Number(n) || 0).toLocaleString();
 const allocOf = (x, id) => Number((x.alloc || {})[id]) || 0;
@@ -226,7 +227,7 @@ function renderCalendar() {
 }
 function ics() {
   const f = d => d.replace(/-/g, ""), nx = d => { const t = new Date(d + "T00:00:00"); t.setDate(t.getDate() + 1); return iso(t).replace(/-/g, ""); };
-  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DIG LIFE//Grant Finder//EN"];
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JOBA Unlimited//Fund Finder//EN"];
   G().forEach(x => [["opens", "OPENS"], ["deadline", "CLOSES"]].forEach(([k, t]) => { if (x[k]) L.push("BEGIN:VEVENT", "UID:" + x.id + "-" + k + "@diglifegrantfinder", "DTSTAMP:" + iso(today).replace(/-/g, "") + "T000000Z", "DTSTART;VALUE=DATE:" + f(x[k]), "DTEND;VALUE=DATE:" + nx(x[k]), "SUMMARY:" + t + (x.dateKind === "Expected" ? " (expected)" : "") + ": " + x.name.replace(/[,;\\]/g, " "), "DESCRIPTION:" + (String(x.applyUrl || "").startsWith("https://") ? x.applyUrl : ""), "END:VEVENT"); }));
   L.push("END:VCALENDAR");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\r\n")], { type: "text/calendar" })); a.download = "dig-life-grant-dates.ics"; a.click();
@@ -247,7 +248,7 @@ function renderLibrary() {
 function aiContext() {
   const d = libDoc(), gid = $("libfunder").value, g = gid ? G().find(x => x.id === gid) : null;
   let mk = $("libmkt").value || (g ? (mkt(g).find(m => m !== "National") || "") : "");
-  const L = ["INSTRUCTIONS: Only text marked APPROVED is cleared for funders; treat DRAFT, EVIDENCE NEEDED and OUTDATED text as unverified and flag it. You are helping draft a grant application or sponsorship request for DIG LIFE. Use ONLY the facts and sections below. Do not invent numbers, dates, names, outcomes or quotes. Where something is missing or marked [CONFIRM], write [CONFIRM: what is needed] instead of guessing. Sections marked DRAFT are unverified. Match the funder's priorities and any word limit. Never include student names or personal details. Write for the market named below.", "", "MARKET: " + (mk || "California and Oklahoma")];
+  const L = ["INSTRUCTIONS: Only text marked APPROVED is cleared for funders; treat DRAFT, EVIDENCE NEEDED and OUTDATED text as unverified and flag it. You are helping draft a funding application, loan request or partnership pitch for JOBA Unlimited LLC, a for-profit company (not a nonprofit; do not claim 501(c)(3) status). Use ONLY the facts and sections below. Do not invent numbers, dates, names, outcomes or quotes. Where something is missing or marked [CONFIRM], write [CONFIRM: what is needed] instead of guessing. Sections marked DRAFT are unverified. Match the funder's priorities and any word limit. Never include personal details about children or customers. Write for the market named below.", "", "MARKET: " + (mk || "Oklahoma and National")];
   if (g) { L.push("", "FUNDER: " + g.name, "Type: " + grp(g) + " · Market: " + mkt(g).join(" + ") + " · Range: " + (g.range || "unknown") + " · Fit " + g.score + "%", "Dates: opens " + (g.opens || "n/a") + ", closes " + (g.deadline || "n/a") + (g.dateKind ? " (" + g.dateKind + ")" : ""), g.cycle ? "Cycle: " + g.cycle : "", g.howToApply ? "How to apply: " + g.howToApply : "", g.applyUrl ? "Application page: " + g.applyUrl : "", g.notes ? "Notes: " + g.notes : "", "Why it fits: " + why(g), "Eligibility: " + eligOf(g) + (g.eligNote ? " (" + g.eligNote + ")" : "") + (isStale(g) ? " . WARNING: not checked in 90 days, confirm dates and eligibility before relying on them." : "")); }
   L.push("", "FACTS (single source of truth):"); (d.facts || []).forEach(f => L.push("- " + f.k + ": " + f.v + (f.note ? " " + f.note : "")));
   L.push("", "NARRATIVE SECTIONS:"); (d.sections || []).filter(s => !mk || s.market === "All" || !s.market || s.market === mk).forEach(s => L.push("", "## " + s.title + " [" + (s.status || "Draft").toUpperCase() + "]", s.text));
@@ -273,7 +274,7 @@ function wireLibrary() {
   };
   $("libfacts").onchange = async e => { const i = e.target.dataset.fv; if (i === undefined) return; const d = libDoc(), f = [...d.facts]; f[i] = { ...f[i], v: e.target.value }; await libSave({ ...d, facts: f }); };
   $("libfacts").onclick = async e => { const i = e.target.dataset.fdel; if (i !== undefined && confirm("Delete this fact?")) { const d = libDoc(); await libSave({ ...d, facts: d.facts.filter((_, j) => j !== Number(i)) }); } };
-  $("factadd").onclick = async () => { const k = prompt("Fact name (for example: Students served 2025)"); if (!k) return; const d = libDoc(); await libSave({ ...d, facts: [...(d.facts || []), { k, v: "[CONFIRM]", src: "", note: "" }] }); };
+  $("factadd").onclick = async () => { const k = prompt("Fact name (for example: Books sold 2026)"); if (!k) return; const d = libDoc(); await libSave({ ...d, facts: [...(d.facts || []), { k, v: "[CONFIRM]", src: "", note: "" }] }); };
   $("libdocs").onchange = async e => { if (S.me.role !== "admin") return; const d = libDoc(), docs = [...(d.docs || [])], ok = e.target.dataset.dok, w = e.target.dataset.dwhere; if (ok !== undefined) docs[ok] = { ...docs[ok], ok: e.target.checked }; if (w !== undefined) docs[w] = { ...docs[w], where: e.target.value }; await libSave({ ...d, docs }); };
   $("icsbtn").onclick = ics;
   $("applybtn").onclick = async () => { if (!confirm("Update dates, eligibility, tracks and how-to-apply text on funders already in the pipeline? Owners, statuses and notes are not changed.")) return;
@@ -335,13 +336,13 @@ function openPanel(id) {
   <div class="field"><label for="f-verified">Last checked on funder's site (stale after 90 days)</label><input type="date" id="f-verified" value="${esc(x.verified || "")}"></div>
   <div class="field"><label for="f-url">Funder page (https)</label><input id="f-url" value="${esc(x.url || "")}"></div>
   <div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" style="min-height:100px">${esc(x.notes || "")}</textarea></div>
-  <details><summary class="sub" style="cursor:pointer">Budget lines this request pays for</summary><p class="sub">Dollars this funder would cover on each DIG STEP LIFE LITERACY line. Feeds the Budget gap tab.</p><div class="fx">${budgetLines().map(l => `<label for="al-${esc(l.id)}">${esc(l.name)}</label><input type="number" min="0" id="al-${esc(l.id)}" value="${esc(allocOf(x, l.id) || "")}">`).join("")}</div></details>
+  <details><summary class="sub" style="cursor:pointer">Budget lines this request pays for</summary><p class="sub">Dollars this funder would cover on each JOBA budget line. Feeds the Budget gap tab.</p><div class="fx">${budgetLines().map(l => `<label for="al-${esc(l.id)}">${esc(l.name)}</label><input type="number" min="0" id="al-${esc(l.id)}" value="${esc(allocOf(x, l.id) || "")}">`).join("")}</div></details>
   <details><summary class="sub" id="v2sum" style="cursor:pointer">Fit score V2: 8 factors${x.fitV2 != null ? " (in use: " + Math.round(x.fitV2) + "%)" : " (not set; the 7-factor score above is in use)"}</summary><p class="sub">Rate 1 to 5, or leave Unknown. Unknown factors are left out, never averaged. Setting any factor switches this funder to the V2 score.</p><div class="fx">${W2.map(([n, w], i) => `<label for="v2${i}">${n} (${w}%)</label><select id="v2${i}"><option value="">Unknown</option>${[1, 2, 3, 4, 5].map(v => `<option>${v}</option>`).join("")}</select>`).join("")}</div></details>
   <details><summary class="sub" style="cursor:pointer">Fit scores, original 7 factors (1 to 5)</summary><div class="fx">${W.map(([n], i) => `<label for="sc${i}">${n}</label><select id="sc${i}">${[1, 2, 3, 4, 5].map(v => `<option>${v}</option>`).join("")}</select>`).join("")}</div></details>
   ${String(x.url || "").startsWith("https://") ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">Open the funder's page</a></p>` : ""}
   <button class="btn" id="pletter">Draft a letter for this funder</button><button class="btn ghost" id="pai" style="margin-left:8px">Copy context for AI</button>${S.me.role === "admin" ? `<button class="btn ghost" id="premove" style="margin-left:8px">Remove funder</button>` : ""}
   <div class="log"><b>Activity</b>${(x.log || []).map(l => `<span>${esc(l.at)} · ${esc(nameOf(l.by))}: ${esc(l.msg)}</span>`).join("") || "<span>No changes yet.</span>"}</div>`;
-  ["status", "assignee", "followUpOwner", "awardedTo", "dateKind", "market", "elig", "track", "decision", "submitter", "closeoutStatus", "aiUsed"].forEach(k => { const e = $("f-" + k); if (e) e.value = x[k] || (k === "status" ? "Not started" : k === "track" ? "Grant" : k === "closeoutStatus" ? "Active" : k === "elig" ? "Needs verification" : ""); });
+  ["status", "assignee", "followUpOwner", "awardedTo", "dateKind", "market", "elig", "track", "decision", "submitter", "closeoutStatus", "aiUsed"].forEach(k => { const e = $("f-" + k); if (e) e.value = x[k] || (k === "status" ? "Not started" : k === "track" ? "Small-business grant" : k === "closeoutStatus" ? "Active" : k === "elig" ? "Needs verification" : ""); });
   W.forEach((_, i) => $("sc" + i).value = Number(x.s[i]) || 3);
   W2.forEach((_, i) => { const f = (x.fitV2Factors || [])[i]; $("v2" + i).value = f && f.rating ? String(f.rating) : ""; });
   p.hidden = false; $("pclose").onclick = () => p.hidden = true;
@@ -368,16 +369,16 @@ function buildLetter() {
   const ask = "$" + Number($("lask").value || 0).toLocaleString(), to = $("lcontact").value.trim() || "Program Officer";
   const impact = $("lnums").value === "yes" && $("pnum").value.trim() ? ` ${ORG.name} has served ${$("pnum").value.trim()}.` : "";
   const sig = `${ORG.who}\n${$("ptitle").value}, ${ORG.name}\n${ORG.email} · ${ORG.phone}\n${ORG.addr}`;
-  const prog = `DIG STEP LIFE LITERACY: The Game of Dreamz is a free hybrid app and board game lab for students in grades 6 to 12. Students play a 36-space figure-8 game where money, health, career, community and entrepreneurship choices carry real costs, then work through five sessions with mentors in cohorts of up to 20. The program is free to students, and our local partners include LBUSD, the Downtown Long Beach Alliance and the Port of Long Beach.`;
+  const prog = `${ORG.name} is a family-run, Oklahoma-based company that publishes children's and middle-grade books, builds a free life-skills game (Life Literacy: Game of Dreamz) and is developing a wellness line, Luma Life Spa. Our mission is to help disenfranchised and mixed kids see themselves as powerful.`;
   const T = {
-    loi: `Dear ${to},\n\n${ORG.name}, a 501(c)(3) nonprofit (EIN ${ORG.ein}) founded in 2021 in Long Beach, California, respectfully requests ${ask} from ${g.name} to launch and scale DIG STEP LIFE LITERACY.\n\n${prog}${impact}\n\nThe funds would cover app development and hosting, 25 physical game kits, student devices, mentor stipends, student meals and an independent evaluation of student outcomes. We selected ${g.name} because its priorities match our work with young people in underserved communities.\n\nWe would welcome a short call to learn whether this fits your current cycle and to answer questions. We can send our full budget and evaluation plan on request.\n\nWith appreciation,\n\n${sig}`,
-    intro: `Subject: DIG LIFE and ${g.name}\n\nDear ${to},\n\nI lead ${ORG.name}, a Long Beach youth nonprofit. We are building DIG STEP LIFE LITERACY, a free app and board game that teaches students in grades 6 to 12 how money, credit, careers and health decisions work.${impact}\n\nI am planning a request to ${g.name} of about ${ask}. Before I apply, could we have 15 minutes to confirm that the project fits your current priorities and timeline? I can send a one-page summary first if that is easier.\n\nThank you for your time.\n\n${sig}`,
-    support: `Subject: Request for a letter of support, DIG STEP LIFE LITERACY\n\nDear ${to},\n\nThank you for your partnership with ${ORG.name}. We are applying for ${ask} to expand DIG STEP LIFE LITERACY, our free app and board game lab for students in grades 6 to 12, and a letter of support from your organization would strengthen the application.\n\nA letter of about one page that describes how we work together and why the program matters to your students or community would be ideal. I will send a draft you can edit, the funder's guidelines and the deadline. We are applying to ${g.name}.\n\nCould you let me know by [date]? Thank you.\n\n${sig}`,
-    thanks: `Dear ${to},\n\nThank you for ${g.name}'s support of ${ORG.name}. Your gift means DIG STEP LIFE LITERACY stays free for students in Long Beach.\n\nHere is what your support is doing: [two sentences on what was funded and what students did with it].${impact}\n\nWe will send you a progress update by [date], and I would be glad to host you at a session or the student showcase. Please tell me if you would prefer a different kind of update.\n\nWith gratitude,\n\n${sig}`
+    loi: `Dear ${to},\n\n${ORG.name}, an Oklahoma-based, family-run company, respectfully requests ${ask} from ${g.name} to support [CONFIRM: division and what the funds pay for].\n\n${prog}${impact}\n\nWe selected ${g.name} because [CONFIRM: why this program fits JOBA]. We would welcome a short call to learn whether this fits your current cycle and to answer questions. We can send our budget and sales records on request.\n\nWith appreciation,\n\n${sig}`,
+    intro: `Subject: JOBA Unlimited and ${g.name}\n\nDear ${to},\n\nI lead ${ORG.name}, an Oklahoma-based, family-run company. ${prog}${impact}\n\nI am planning a request to ${g.name} of about ${ask}. Before I apply, could we have 15 minutes to confirm that JOBA fits your current priorities, eligibility rules and timeline? I can send a one-page summary first if that is easier.\n\nThank you for your time.\n\n${sig}`,
+    support: `Subject: Request for a letter of support, JOBA Unlimited\n\nDear ${to},\n\nThank you for your partnership with ${ORG.name}. We are applying to ${g.name} for ${ask} to support [CONFIRM: division], and a letter of support from your organization would strengthen the application.\n\nA letter of about one page that describes how we work together would be ideal. I will send a draft you can edit, the funder's guidelines and the deadline.\n\nCould you let me know by [date]? Thank you.\n\n${sig}`,
+    thanks: `Dear ${to},\n\nThank you for ${g.name}'s support of ${ORG.name}.\n\nHere is what your support is doing: [two sentences on what was funded and what happened].${impact}\n\nWe will send you a progress update by [date]. Please tell me if you would prefer a different kind of update.\n\nWith gratitude,\n\n${sig}`
   };
   $("ltext").value = T[$("ltype").value]; renderLetterCheck();
 }
-const GRANTLIKE = ["Grant", "Corporate sponsorship", "Capacity building"];
+const GRANTLIKE = ["Small-business grant", "Creative or product funding", "Accelerator or incubator"];
 function letterCheck() {
   const x = G().find(z => z.id === $("lgrant").value), lt = $("ltype").value, ask = Number($("lask").value || 0), block = [], review = [], info = [];
   if (!x) return { block: ["Choose a funder."], review, info, x };
@@ -387,12 +388,12 @@ function letterCheck() {
   if (hasAsk && !ask) block.push("Enter the amount you are asking this funder for. The program budget is not used by default.");
   if (hasAsk && ask && cap && ask > cap) (hard ? block : review).push("The ask ($" + ask.toLocaleString() + ") is above " + (hard ? "the stated cap of $" : "the top of the listed range, $") + cap.toLocaleString() + (hard ? ". Lower the ask yourself; it is not changed for you." : ". Confirm the real limit with the funder."));
   if (hasAsk && ask && !cap) review.push("No cap is listed, so the ask can't be checked.");
-  if (lt === "loi" && !GRANTLIKE.includes(tr)) block.push("The letter of inquiry template is written for grants and sponsorships. This is a " + tr.toLowerCase() + ". Use the internal draft and write it to that funder's own process.");
+  if (lt === "loi" && !GRANTLIKE.includes(tr)) block.push("The letter of inquiry template is written for grants and similar funding. This is a " + tr.toLowerCase() + ". Use the internal draft and write it to that funder's own process.");
   else if (["intro", "support"].includes(lt) && !GRANTLIKE.includes(tr)) review.push("This template assumes a grant or sponsorship, and this funder is a " + tr.toLowerCase() + ". Check the wording fits.");
   if (lt === "thanks" && !["Awarded", "Active relationship"].includes(x.status)) review.push("Thank-you letters are for funders that have given. Status here is " + x.status + ".");
   if (!blocked(x) && effElig(x) !== "Eligible") review.push("Eligibility still needs verification at the funder's own page.");
   if (/\[[^\]]+\]/.test($("ltext").value)) review.push("The draft has [bracketed] placeholders to fill in.");
-  if ($("lnums").value === "yes") review.push("Impact numbers are included. Confirm the student count basis first.");
+  if ($("lnums").value === "yes") review.push("Impact numbers are included. Confirm the figure and its basis first.");
   return { block, review, info, x };
 }
 function renderLetterCheck() {

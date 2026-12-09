@@ -1,4 +1,6 @@
-# DIG LIFE Grant Finder (team edition)
+> This is the JOBA Unlimited LLC copy, made from the DIG LIFE Grant Finder v18. It has its own Firebase project (jobafundfinder). Never point it at the DIG LIFE project.
+
+# JOBA Fund Finder (team edition)
 
 One shared place for every grant writer: ranked funders, who owns each grant, who submitted it, who won it, and who follows up.
 Plain HTML and JavaScript. No build step. Sign-in with Google, data in Firebase Firestore, hosted on Netlify.
@@ -30,7 +32,7 @@ The app only admits emails listed in a `team` collection, so the first entry has
 cd dig-life-grant-finder
 git init
 git add .
-git commit -m "DIG LIFE Grant Finder"
+git commit -m "JOBA Fund Finder"
 git branch -M main
 git remote add origin https://github.com/YOUR-ORG/dig-life-grant-finder.git
 git push -u origin main

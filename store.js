@@ -10,7 +10,7 @@ function demoStore() {
   const subs = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
   const emit = c => (subs[c] || []).forEach(f => f(Object.entries(data[c] || {}).map(([id, v]) => ({ id, ...v }))));
-  const me = { email: "demo@dreamzintogoals.org", name: "Demo Admin", role: "admin" };
+  const me = { email: "demo@jobaunlimited.example", name: "Demo Admin", role: "admin" };
   data.team = data.team || { [me.email]: { name: me.name, role: "admin" }, "writer@example.org": { name: "Demo Writer", role: "writer" } };
   return {
     async init(onUser) { setTimeout(() => onUser(me), 0); },

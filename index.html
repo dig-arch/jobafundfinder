@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIG LIFE Grant Finder</title>
+<title>JOBA Fund Finder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="login" hidden><div class="card">
-  <div class="eyebrow">DIG LIFE · Dreamz Into Goals</div>
+  <div class="eyebrow">JOBA Unlimited LLC</div>
   <h1 style="margin:6px 0 10px">Grant Finder</h1>
-  <p class="sub" id="loginmsg">This is a private workspace for DIG LIFE grant writers and admins. Sign in with the Google account your administrator invited. If you are not on the list, ask an admin to add you.</p>
+  <p class="sub" id="loginmsg">This is a private workspace for the JOBA Unlimited funding team. Sign in with the Google account your administrator invited. If you are not on the list, ask an admin to add you.</p>
   <p><button class="btn" id="signin">Sign in with Google</button></p>
 </div></div>
 
 <div id="app" hidden>
 <header><div class="wrap"><div class="row"><div>
-  <div class="eyebrow">DIG LIFE · Dreamz Into Goals</div>
+  <div class="eyebrow">JOBA Unlimited LLC</div>
   <h1>Grant Finder</h1>
   <p class="sub" id="demobar"></p></div>
   <div class="who"><span class="sub" id="whoami"></span><button class="btn ghost" id="replaytour">How to use</button><button class="btn ghost" id="signout">Sign out</button></div></div></div></header>
@@ -60,7 +60,7 @@
   <details id="morefilt" class="morefilt"><summary>More filters <span id="nfilt"></span></summary>
     <div class="tools">
     <select id="ftype" aria-label="Filter by funder type"></select>
-    <select id="ftrack" aria-label="Track"><option value="">Grants and sponsorships</option><option value="all">All tracks</option><option>Corporate sponsorship</option><option>Loan or financing</option><option>Fundraising campaign</option><option>In-kind program</option><option>Government or school contract</option><option>Capacity building</option><option>Strategic partnership</option></select>
+    <select id="ftrack" aria-label="Track"><option value="">All funding tracks</option><option value="all">All tracks</option><option>Small-business grant</option><option>Loan or financing</option><option>Creative or product funding</option><option>School or district licensing</option><option>Corporate or retail partnership</option><option>Accelerator or incubator</option><option>Certification and supplier diversity</option></select>
     <select id="felig" aria-label="Eligibility"><option value="">All eligibility</option><option>Eligible</option><option>Needs verification</option><option>Ineligible</option><option>Closed</option></select>
     <select id="fview" aria-label="View"><option value="">All fit levels</option><option value="deadline">Only with a deadline</option><option value="strong">75% fit and up only</option></select>
     </div>
@@ -96,7 +96,7 @@
 </section>
 
 <section id="gap" hidden>
-  <div class="card"><h2>DIG STEP LIFE LITERACY: funding gap</h2>
+  <div class="card"><h2>JOBA funding gap</h2>
     <div class="tiles" id="gaptiles"></div><p class="sub" id="gapnote"></p><div class="tools"><button class="btn ghost" id="gapedit" hidden>Edit budget</button></div>
     <div class="tablebox"><table><thead><tr><th>Budget line</th><th>Budget</th><th>Funded</th><th>Pending</th><th>Preparing</th><th>Unfunded</th></tr></thead><tbody id="gaprows"></tbody></table></div>
     <p class="sub" style="margin-top:10px">Funded = status Awarded. Pending = Submitted. Preparing = still being worked, not counted. Unfunded = budget minus funded and pending. Admins can change a line's budget amount here.</p></div>
@@ -120,7 +120,7 @@
     <div class="tools"><input id="afname" placeholder="Funder or program name" aria-label="Funder or program name"><select id="aftype" aria-label="Type"><option>Foundation</option><option>Corporate</option><option>Government</option><option>Community foundation</option></select><select id="afmkt" aria-label="Market"><option value="California">California</option><option value="Oklahoma">Oklahoma</option><option value="Both">Both</option></select></div>
     <div class="tools"><input id="afurl" placeholder="https:// page where you found it" aria-label="Source page"><input id="afrange" placeholder="Award range, e.g. $10K-$50K" aria-label="Award range"></div>
     <div class="tools"><input id="afdl" type="date" aria-label="Deadline"><select id="afkind" aria-label="Dates are"><option value="">Dates are...</option><option>Confirmed</option><option>Expected</option><option>Rolling</option><option>Invitation only</option><option>Unknown</option></select></div>
-    <div class="field"><label for="afwhy">Why it fits DIG STEP</label><textarea id="afwhy" style="min-height:70px"></textarea></div>
+    <div class="field"><label for="afwhy">Why it fits JOBA</label><textarea id="afwhy" style="min-height:70px"></textarea></div>
     <div class="note" id="afprev" style="margin:8px 0">Type a name to see the preview.</div>
     <button class="btn" id="afadd">Add to new finds</button> <span class="sub" id="afmsg"></span></div>
   <div class="card" style="margin-top:16px"><h2>Import finds</h2>
@@ -138,8 +138,8 @@
     <div class="row2">
       <div class="field"><label for="lcontact">Addressed to</label><input id="lcontact" placeholder="Program officer name"></div>
       <div class="field"><label for="lnums">Impact numbers</label><select id="lnums"><option value="no">Leave out until verified</option><option value="yes">Include (verified)</option></select></div></div>
-    <div class="field"><label for="pnum">Verified student count (used when impact numbers are on)</label><input id="pnum" value="6,000 students as of December 2026" placeholder="Example: 6,000 students as of December 2026"></div>
-    <div class="note">The founder gave 6,000 students as of December 4, 2026. Earlier reports showed 1,900, 3,600 and 4,800 for earlier years. Before sending, confirm whether 6,000 is cumulative or unique students and since when, in case a funder asks. Then set Impact numbers to Include.</div>
+    <div class="field"><label for="pnum">Verified traction figure (used when impact numbers are on)</label><input id="pnum" value="" placeholder="Example: [CONFIRM: copies sold or players, with the date]"></div>
+    <div class="note">Add a figure only after you can show where it comes from (sales reports, game analytics). Until then leave Impact numbers on "Leave out until verified".</div>
     <div id="lcheck" class="apply" style="margin:10px 0" aria-live="polite"></div>
     <label id="lackrow" style="display:none;margin:8px 0"><input type="checkbox" id="lack"> I have read the review items above and will fix them before sending.</label>
     <div class="tools"><button class="btn" id="lcopy">Copy funder-ready letter</button><button class="btn ghost" id="lcopyint">Copy as internal draft</button></div><p class="sub" id="lmsg" role="status"></p>
@@ -153,7 +153,7 @@
     <div class="tools"><input id="temail" type="email" placeholder="email@example.org" aria-label="Email"><input id="tname" placeholder="Name" aria-label="Name"><select id="trole" aria-label="Role"><option value="writer">Writer</option><option value="admin">Admin</option></select><button class="btn" id="tadd">Add or update</button></div>
     <ul class="list" id="teamlist"></ul></div>
   <h2 class="sub" style="margin:20px 0 6px">Data maintenance (admins)</h2><div class="card"><h2>Load the starting pipeline</h2>
-    <p class="sub">Loads the 52 funders from the Grant Command Center. It skips any funder already in the pipeline, so it is safe to press twice.</p>
+    <p class="sub">There is no starting list for JOBA. The first weekly search fills the Pipeline: paste its results into New finds > Import finds.</p>
     <button class="btn" id="seedbtn">Load starting funders</button> <span class="sub" id="seedmsg"></span></div>
   <div class="card" style="margin-top:16px"><h2>Update dates and how-to-apply info</h2>
     <p class="sub">Adds opens and closes dates, apply links and step-by-step instructions to funders already in the pipeline, from the latest research file. It never changes owners, statuses or notes.</p>
@@ -166,16 +166,14 @@
 <section id="profile" hidden>
   <div class="grid2">
     <div class="card"><h2>Organization facts</h2><dl>
-      <dt>Name</dt><dd>DIG LIFE, dba Dreamz Into Goals, 501(c)(3), EIN 86-3890729</dd>
-      <dt>Founded</dt><dd>2021, Long Beach, CA. Also serving Oklahoma City, OK</dd>
-      <dt>Program</dt><dd>DIG STEP: free app and in-person program, grades 6 to 12, five sessions (money, health, career pathways, leadership, entrepreneurship), cohorts up to 20, laptop access, certificates, scholarships</dd>
-      <dt>Game</dt><dd>DIG STEP Life Literacy: Game of Dreamz, a 36-space figure-8 board game plus app</dd>
-      <dt>Events</dt><dd>Annual Skate and Shoe Turn Up (violence prevention; 6th held Oct 10, 2026, Lincoln Park), Juneteenth field trip to Allensworth State Park, Black Future Month, Youth Golf Clinic ages 6 to 15, laptop giveaway</dd>
-      <dt>Partners</dt><dd>LBUSD, Downtown Long Beach Alliance, Port of Long Beach, Long Beach City Council District office</dd>
-      <dt>Program-level target</dt><dd>$85,000 for the whole program: app, 25 game kits, student technology, mentors, evaluation. This is not the default request to any one funder; each request is sized to that funder.</dd>
-      <dt>Contact</dt><dd>DIGOUTREACH@dreamzintogoals.org · 877.350.7140 · 65 Pine Ave #417, Long Beach, CA 90802</dd></dl></div>
-    <div class="card"><h2>How fit is scored</h2><p class="sub">Fit measures how well a funder matches our work. It is not the chance of an award. In the Original list, "Chance of award" is just one of seven inputs (how likely funders like this are to give); the overall percentage does not predict an award.</p><ul class="list" id="weights"></ul>
-      <p class="sub" style="margin-top:12px">Original 7 factors, same as the Grant Command Center. Used until a funder has a V2 score. Pursue 75% and up.</p>
+      <dt>Name</dt><dd>JOBA Unlimited LLC (for-profit LLC, about 2 years old, two owners). Based in Oklahoma. EIN: [CONFIRM]</dd>
+      <dt>What we do</dt><dd>Family-run umbrella brand: Publishing and Books (Earning Stripes; HAZED due winter 2026), Games (Life Literacy: Game of Dreamz, free, web; mobile planned), Luma Life Spa (wellness line in development)</dd>
+      <dt>Mission</dt><dd>To help disenfranchised and mixed kids see themselves as powerful</dd>
+      <dt>Relationship to DIG LIFE</dt><dd>20% of net book proceeds fund DIG STEP Academy, run by the nonprofit DIG LIFE. JOBA and DIG LIFE are separate organizations: never ask two funders to pay for the same cost.</dd>
+      <dt>Eligibility facts funders ask for</dt><dd>For-profit LLC. Ownership 50/50 between two owners (some programs require 51% or more by a qualifying owner). Revenue: confirm the figure and basis before quoting it.</dd>
+      <dt>Contact</dt><dd>jobaunlimited@gmail.com · [CONFIRM phone and address]</dd></dl></div>
+    <div class="card"><h2>How fit is scored</h2><p class="sub">Fit measures how well a funder matches our work. It is not the chance of an award. In the Original list, "Eligibility certainty" is just one of seven inputs (how sure we are that JOBA qualifies); the overall percentage does not predict an award.</p><ul class="list" id="weights"></ul>
+      <p class="sub" style="margin-top:12px">Original 7 factors, Used until a funder has a V2 score. Pursue 75% and up.</p>
       <h2 style="margin-top:18px">Fit score V2</h2><ul class="list" id="weights2"></ul>
       <p class="sub" style="margin-top:12px">8 factors. 85 and up: Priority application. 75 to 84: Strong. 60 to 74: Further research. Below 60: Low priority. Unknown factors are skipped. A score is a ranking aid, not the chance of an award.</p>
       <div class="field" style="margin-top:14px"><label for="ptitle">Signature title</label><input id="ptitle" value="Founder"></div></div>
