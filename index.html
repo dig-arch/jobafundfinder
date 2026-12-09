@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIG LIFE Grant Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="login" hidden><div class="card">
+  <div class="eyebrow">DIG LIFE · Dreamz Into Goals</div>
+  <h1 style="margin:6px 0 10px">Grant Finder</h1>
+  <p class="sub" id="loginmsg">This is a private workspace for DIG LIFE grant writers and admins. Sign in with the Google account your administrator invited. If you are not on the list, ask an admin to add you.</p>
+  <p><button class="btn" id="signin">Sign in with Google</button></p>
+</div></div>
+
+<div id="app" hidden>
+<header><div class="wrap"><div class="row"><div>
+  <div class="eyebrow">DIG LIFE · Dreamz Into Goals</div>
+  <h1>Grant Finder</h1>
+  <p class="sub" id="demobar"></p></div>
+  <div class="who"><span class="sub" id="whoami"></span><button class="btn ghost" id="replaytour">How to use</button><button class="btn ghost" id="signout">Sign out</button></div></div></div></header>
+<nav><div class="wrap" role="tablist" id="tabs">
+  <button role="tab" data-tab="mine" aria-selected="true">My work</button>
+  <button role="tab" data-tab="pipeline">Pipeline</button>
+  <button role="tab" data-tab="follow">Follow-ups<span class="badge" id="fbadge" hidden>0</span></button>
+  <button role="tab" data-tab="calendar">Calendar</button>
+  <button role="tab" data-tab="finds">New finds<span class="badge" id="findbadge" hidden>0</span></button>
+  <button role="tab" data-tab="library">Library</button>
+  <button role="tab" data-tab="letters">Letters</button>
+  <button type="button" id="moretab" aria-expanded="false" aria-controls="tabs">More: reports and admin</button>
+  <button role="tab" class="sec" data-tab="gap">Budget gap</button>
+  <button role="tab" class="sec" data-tab="score">Scoreboard</button>
+  <button role="tab" class="sec" data-tab="profile">Organization &amp; fit scoring</button>
+  <button role="tab" class="sec" data-tab="team" id="teamtab" hidden>Team</button>
+</div></nav>
+<main><div class="wrap">
+<div class="mkts" id="mkts" role="group" aria-label="Market" hidden></div>
+
+<section id="mine">
+  <div class="tiles" id="tiles"></div>
+  <div class="grid2" id="minegrid">
+    <div class="card" id="attncard"><h2>Needs your attention</h2><p class="sub" id="attnsub">Your dated work first. Fit shows how well a funder matches us, not the chance of an award.</p><ul class="list" id="mylist"></ul></div>
+    <div class="card"><h2>Team closes in the next 45 days</h2><ul class="list" id="deadlines"></ul></div>
+    <div class="card"><h2>Unassigned, strong fit and still open</h2><ul class="list" id="unassigned"></ul></div>
+    <div class="card"><details id="mehist"><summary><b>History and activity</b></summary><div id="mehistbody"></div></details></div>
+  </div>
+</section>
+
+<section id="pipeline" hidden>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search funders, categories, notes" aria-label="Search pipeline">
+    <select id="fowner" aria-label="Filter by owner"></select>
+    <select id="fstatus" aria-label="Filter by status"></select>
+    <select id="fsort" aria-label="Sort by"><option value="score">Sort: best fit</option><option value="deadline">Sort: deadline soonest</option><option value="max">Sort: largest award</option><option value="name">Sort: funder name</option><option value="status">Sort: status</option><option value="assignee">Sort: owner</option></select>
+    <button class="btn ghost" id="addfunder">Add funder</button>
+  </div>
+  <details id="morefilt" class="morefilt"><summary>More filters <span id="nfilt"></span></summary>
+    <div class="tools">
+    <select id="ftype" aria-label="Filter by funder type"></select>
+    <select id="ftrack" aria-label="Track"><option value="">Grants and sponsorships</option><option value="all">All tracks</option><option>Corporate sponsorship</option><option>Loan or financing</option><option>Fundraising campaign</option><option>In-kind program</option><option>Government or school contract</option><option>Capacity building</option><option>Strategic partnership</option></select>
+    <select id="felig" aria-label="Eligibility"><option value="">All eligibility</option><option>Eligible</option><option>Needs verification</option><option>Ineligible</option><option>Closed</option></select>
+    <select id="fview" aria-label="View"><option value="">All fit levels</option><option value="deadline">Only with a deadline</option><option value="strong">75% fit and up only</option></select>
+    </div>
+  </details>
+  <div class="tools"><button class="btn ghost" id="clearall">Clear all filters</button><span class="sub" id="pcount" role="status"></span><a class="sub" href="#profile">How fit is scored</a></div>
+  <div class="tablebox"><table><thead><tr>
+    <th data-sort="name">Funder</th><th data-sort="score">Fit</th><th data-sort="max">Award</th><th data-sort="status">Status</th><th data-sort="assignee">Owner</th><th data-sort="deadline">Deadline</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="calendar" hidden>
+  <div class="note" id="calnote"></div><div style="height:14px"></div>
+  <div class="tools"><button class="btn ghost" id="icsbtn">Download calendar file (.ics)</button><span class="sub">Opens in Google Calendar, Apple Calendar or Outlook. Includes every open and close date below.</span></div>
+  <div id="calbody"></div>
+</section>
+
+<section id="library" hidden>
+  <div class="note">Master Grant Narrative: the working wording and facts for every application. Only sections marked Approved are cleared to send; Draft, Evidence needed and Outdated text must be checked first. Copy a section into a portal, or press Copy context for AI to hand Claude the funder, the facts and the right sections at once. Admins edit; everyone can copy. Nothing marked [CONFIRM] should be sent as written.</div><div style="height:14px"></div>
+  <div class="tools">
+    <select id="libmkt" aria-label="Show market"><option value="">Show all markets</option><option value="California">California sections</option><option value="Oklahoma">Oklahoma sections</option></select>
+    <select id="libfunder" aria-label="Funder for AI context"></select>
+    <button class="btn" id="aictx">Preview context for AI</button><span class="sub" id="aimsg"></span>
+  </div>
+  <div id="aiprevbox" class="card" hidden><h2>This is what will be copied</h2><p class="sub">Nothing is sent anywhere. Paste it into Claude or ChatGPT yourself. Only Approved text is cleared for funders; the rest is labeled so the AI flags it.</p><textarea id="aiprev" readonly style="width:100%;min-height:160px"></textarea><div class="tools"><button class="btn" id="aicopy">Copy this context</button><button class="btn ghost" id="aiclose">Close preview</button></div></div>
+  <div class="grid2"><div class="card"><h2>Narrative sections</h2><div id="libtext"></div>
+    <div id="libadmin" hidden><div class="tools" style="margin-top:12px"><input id="libnewtitle" placeholder="New section title" aria-label="New section title"><button class="btn ghost" id="libadd">Add section</button></div><button class="btn" id="libstarter">Load Master Grant Narrative</button> <span class="sub" id="libmsg"></span></div></div>
+  <div><div class="card"><h2>Fact sheet</h2><p class="sub">One source of truth for numbers and names. Update here first. Admins edit.</p><div id="libfacts"></div><div id="factadmin" hidden><button class="btn ghost" id="factadd" style="margin-top:8px">Add fact</button></div></div>
+  <div class="card" style="margin-top:16px"><h2>Documents funders ask for</h2><p class="sub">Where each one lives and whether it is current. Admins update this list.</p><div id="libdocs"></div></div></div></div>
+</section>
+
+<section id="follow" hidden>
+  <div class="cols3" id="followcols"></div>
+</section>
+
+<section id="gap" hidden>
+  <div class="card"><h2>DIG STEP LIFE LITERACY: funding gap</h2>
+    <div class="tiles" id="gaptiles"></div><p class="sub" id="gapnote"></p><div class="tools"><button class="btn ghost" id="gapedit" hidden>Edit budget</button></div>
+    <div class="tablebox"><table><thead><tr><th>Budget line</th><th>Budget</th><th>Funded</th><th>Pending</th><th>Preparing</th><th>Unfunded</th></tr></thead><tbody id="gaprows"></tbody></table></div>
+    <p class="sub" style="margin-top:10px">Funded = status Awarded. Pending = Submitted. Preparing = still being worked, not counted. Unfunded = budget minus funded and pending. Admins can change a line's budget amount here.</p></div>
+</section>
+
+<section id="score" hidden>
+  <div class="card"><h2>Team results</h2><div class="tiles" id="teamres"></div>
+    <p class="sub">Awards and dollars are team results. They depend on the funder's decision and timing, so they are not credited to one writer.</p></div>
+  <div class="tablebox" style="margin-top:16px"><table style="min-width:640px"><thead><tr><th>Writer</th><th>Assigned</th><th>Submitted</th><th>Decisions recorded</th><th>Updates, last 30 days</th><th>Follow-ups due in 14 days</th><th>Overdue follow-ups</th></tr></thead><tbody id="scorerows"></tbody></table></div>
+  <p class="sub">Submitted credits the person who submitted. Decisions recorded credits the person who recorded Pursue, Hold or Decline. Updates counts changes logged on any funder. These show effort and follow-through, not who wins awards.</p>
+</section>
+
+<section id="finds" hidden>
+  <div class="note" id="findnote"></div><div style="height:14px"></div>
+  <div class="grid2" id="findlist"></div>
+  <div class="card" style="margin-top:16px" id="updcard" hidden><h2>Proposed changes to existing funders</h2>
+    <p class="sub">The weekly search found different details for funders already in the pipeline. Check the source, then Apply. Owners, status and notes are never changed.</p>
+    <ul class="list" id="updlist"></ul></div>
+  <div class="card" style="margin-top:16px"><h2>Add a find by hand</h2>
+    <p class="sub">Fill in what you know. The preview shows what is missing before it is saved to the list above.</p>
+    <div class="tools"><input id="afname" placeholder="Funder or program name" aria-label="Funder or program name"><select id="aftype" aria-label="Type"><option>Foundation</option><option>Corporate</option><option>Government</option><option>Community foundation</option></select><select id="afmkt" aria-label="Market"><option value="California">California</option><option value="Oklahoma">Oklahoma</option><option value="Both">Both</option></select></div>
+    <div class="tools"><input id="afurl" placeholder="https:// page where you found it" aria-label="Source page"><input id="afrange" placeholder="Award range, e.g. $10K-$50K" aria-label="Award range"></div>
+    <div class="tools"><input id="afdl" type="date" aria-label="Deadline"><select id="afkind" aria-label="Dates are"><option value="">Dates are...</option><option>Confirmed</option><option>Expected</option><option>Rolling</option><option>Invitation only</option><option>Unknown</option></select></div>
+    <div class="field"><label for="afwhy">Why it fits DIG STEP</label><textarea id="afwhy" style="min-height:70px"></textarea></div>
+    <div class="note" id="afprev" style="margin:8px 0">Type a name to see the preview.</div>
+    <button class="btn" id="afadd">Add to new finds</button> <span class="sub" id="afmsg"></span></div>
+  <div class="card" style="margin-top:16px"><h2>Import finds</h2>
+    <p class="sub">Paste the JSON array from the weekly search, or add one by hand with Add funder on the Pipeline tab.</p>
+    <div class="field"><label for="importbox">Finds JSON</label><textarea id="importbox" style="min-height:120px" placeholder='[{"name":"...","funder":"...","range":"$10K-$50K","deadline":"2027-02-01","why":"...","url":"https://...","s":[4,5,3,3,3,1,3]}]'></textarea></div>
+    <button class="btn" id="importbtn">Import</button> <span class="sub" id="importmsg"></span></div>
+</section>
+
+<section id="letters" hidden>
+  <div class="grid2"><div>
+    <div class="field"><label for="lgrant">Funder</label><select id="lgrant"></select></div>
+    <div class="row2">
+      <div class="field"><label for="ltype">Letter</label><select id="ltype"><option value="loi">Letter of inquiry</option><option value="intro">Intro email to program officer</option><option value="support">Request for a letter of support</option><option value="thanks">Thank-you and stewardship</option></select></div>
+      <div class="field"><label for="lask">Amount to ask ($)</label><input id="lask" type="number" value="" min="0" step="500" placeholder="Enter the funder-specific ask"></div></div>
+    <div class="row2">
+      <div class="field"><label for="lcontact">Addressed to</label><input id="lcontact" placeholder="Program officer name"></div>
+      <div class="field"><label for="lnums">Impact numbers</label><select id="lnums"><option value="no">Leave out until verified</option><option value="yes">Include (verified)</option></select></div></div>
+    <div class="field"><label for="pnum">Verified student count (used when impact numbers are on)</label><input id="pnum" value="6,000 students as of December 2026" placeholder="Example: 6,000 students as of December 2026"></div>
+    <div class="note">The founder gave 6,000 students as of December 4, 2026. Earlier reports showed 1,900, 3,600 and 4,800 for earlier years. Before sending, confirm whether 6,000 is cumulative or unique students and since when, in case a funder asks. Then set Impact numbers to Include.</div>
+    <div id="lcheck" class="apply" style="margin:10px 0" aria-live="polite"></div>
+    <label id="lackrow" style="display:none;margin:8px 0"><input type="checkbox" id="lack"> I have read the review items above and will fix them before sending.</label>
+    <div class="tools"><button class="btn" id="lcopy">Copy funder-ready letter</button><button class="btn ghost" id="lcopyint">Copy as internal draft</button></div><p class="sub" id="lmsg" role="status"></p>
+  </div>
+  <div class="field"><label for="ltext">Draft</label><textarea id="ltext"></textarea></div></div>
+</section>
+
+<section id="team" hidden>
+  <h2 class="sub" style="margin:0 0 6px">Access</h2><div class="card"><h2>Team access</h2>
+    <p class="sub">Only people listed here can sign in. Use the Google email they will sign in with.</p>
+    <div class="tools"><input id="temail" type="email" placeholder="email@example.org" aria-label="Email"><input id="tname" placeholder="Name" aria-label="Name"><select id="trole" aria-label="Role"><option value="writer">Writer</option><option value="admin">Admin</option></select><button class="btn" id="tadd">Add or update</button></div>
+    <ul class="list" id="teamlist"></ul></div>
+  <h2 class="sub" style="margin:20px 0 6px">Data maintenance (admins)</h2><div class="card"><h2>Load the starting pipeline</h2>
+    <p class="sub">Loads the 52 funders from the Grant Command Center. It skips any funder already in the pipeline, so it is safe to press twice.</p>
+    <button class="btn" id="seedbtn">Load starting funders</button> <span class="sub" id="seedmsg"></span></div>
+  <div class="card" style="margin-top:16px"><h2>Update dates and how-to-apply info</h2>
+    <p class="sub">Adds opens and closes dates, apply links and step-by-step instructions to funders already in the pipeline, from the latest research file. It never changes owners, statuses or notes.</p>
+    <button class="btn" id="applybtn">Update apply info</button> <span class="sub" id="applymsg"></span></div>
+  <div class="card" style="margin-top:16px"><h2>Back up all data</h2>
+    <p class="sub">Admins: downloads every funder, find, team member, and library item as one file. Press it before big changes and after each month's work. Keep the file somewhere private, because it holds your notes and team emails.</p>
+    <button class="btn" id="exportbtn">Download backup</button> <span class="sub" id="exportmsg"></span></div>
+</section>
+
+<section id="profile" hidden>
+  <div class="grid2">
+    <div class="card"><h2>Organization facts</h2><dl>
+      <dt>Name</dt><dd>DIG LIFE, dba Dreamz Into Goals, 501(c)(3), EIN 86-3890729</dd>
+      <dt>Founded</dt><dd>2021, Long Beach, CA. Also serving Oklahoma City, OK</dd>
+      <dt>Program</dt><dd>DIG STEP: free app and in-person program, grades 6 to 12, five sessions (money, health, career pathways, leadership, entrepreneurship), cohorts up to 20, laptop access, certificates, scholarships</dd>
+      <dt>Game</dt><dd>DIG STEP Life Literacy: Game of Dreamz, a 36-space figure-8 board game plus app</dd>
+      <dt>Events</dt><dd>Annual Skate and Shoe Turn Up (violence prevention; 6th held Oct 10, 2026, Lincoln Park), Juneteenth field trip to Allensworth State Park, Black Future Month, Youth Golf Clinic ages 6 to 15, laptop giveaway</dd>
+      <dt>Partners</dt><dd>LBUSD, Downtown Long Beach Alliance, Port of Long Beach, Long Beach City Council District office</dd>
+      <dt>Program-level target</dt><dd>$85,000 for the whole program: app, 25 game kits, student technology, mentors, evaluation. This is not the default request to any one funder; each request is sized to that funder.</dd>
+      <dt>Contact</dt><dd>DIGOUTREACH@dreamzintogoals.org · 877.350.7140 · 65 Pine Ave #417, Long Beach, CA 90802</dd></dl></div>
+    <div class="card"><h2>How fit is scored</h2><p class="sub">Fit measures how well a funder matches our work. It is not the chance of an award. In the Original list, "Chance of award" is just one of seven inputs (how likely funders like this are to give); the overall percentage does not predict an award.</p><ul class="list" id="weights"></ul>
+      <p class="sub" style="margin-top:12px">Original 7 factors, same as the Grant Command Center. Used until a funder has a V2 score. Pursue 75% and up.</p>
+      <h2 style="margin-top:18px">Fit score V2</h2><ul class="list" id="weights2"></ul>
+      <p class="sub" style="margin-top:12px">8 factors. 85 and up: Priority application. 75 to 84: Strong. 60 to 74: Further research. Below 60: Low priority. Unknown factors are skipped. A score is a ranking aid, not the chance of an award.</p>
+      <div class="field" style="margin-top:14px"><label for="ptitle">Signature title</label><input id="ptitle" value="Founder"></div></div>
+  </div>
+</section>
+</div></main>
+<aside id="panel" hidden aria-label="Funder details"></aside>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

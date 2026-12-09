@@ -1,0 +1,257 @@
+{
+ "sections": [
+  {
+   "title": "Organization description (one paragraph)",
+   "text": "DIG LIFE, doing business as Dreamz Into Goals, is a Long Beach, California 501(c)(3) nonprofit (EIN 86-3890729) founded by Eric Oba Totton, dedicated to culture, service, and community. Through its flagship DIG STEP program, DIG LIFE delivers life-literacy education (financial literacy, career readiness, and self-advocacy) to middle and high school students through two purpose-built technology tools: DIG STEP Academy, an enrollment and engagement platform, and DIG STEP Life Literacy: Game of Dreamz, an interactive financial-literacy board game. DIG LIFE holds an active partnership with Long Beach Unified School District and is piloting program expansion in Oklahoma.",
+   "market": "All",
+   "status": "Draft",
+   "note": "From the master narrative. Legal name is DIG LIFE, dba Dreamz Into Goals (founder, Dec 4 2026). The original's longer name 'Dreamz Into Goals Learning Inspired for Evolution' was removed."
+  },
+  {
+   "title": "Elevator description (two sentences)",
+   "text": "DIG LIFE teaches financial literacy and career readiness to middle and high school students through an original board game and companion app, not a worksheet. We're a Long Beach-based 501(c)(3) building the life-literacy infrastructure that academic literacy programs already take for granted.",
+   "market": "All",
+   "status": "Draft",
+   "note": ""
+  },
+  {
+   "title": "Program overview",
+   "text": "DIG STEP (Skills, Training, Empowerment, Pathways) is DIG LIFE's flagship program model, built around the belief that life literacy (financial literacy, career readiness, and self-advocacy) is as foundational to youth success as academic literacy. DIG STEP reaches middle and high school students (6th to 12th grade) through two interconnected tools: a structured enrollment and engagement platform (DIG STEP Academy) and an interactive financial-literacy board game (DIG STEP Life Literacy: Game of Dreamz).\n\nThe program is designed and written at a 9th-grade reading and comprehension level so that content is accessible across the full middle-to-high-school range it serves, and is delivered through community-based facilitation rather than classroom lecture alone.",
+   "market": "All",
+   "status": "Draft",
+   "note": ""
+  },
+  {
+   "title": "Problem statement",
+   "text": "Many financial literacy and career-readiness curricula can feel abstract, text-heavy and disconnected from the lived experience of the young people they are meant to serve, particularly in historically under-resourced Black and Brown communities [CONFIRM: cite a source for this statement]. Students may learn the vocabulary yet struggle to turn it into a savings habit, a credit decision or a career pathway [CONFIRM: cite a source or local data point]. DIG LIFE was founded to close that gap between knowing and doing.",
+   "market": "All",
+   "status": "Evidence needed",
+   "note": "Softened: the original said 'most curricula' and 'a generation of students who ... cannot translate', which need a source. Add a cited data point, then mark Approved. Also add the California and Oklahoma need statements below.",
+   "replaces": "Most financial literacy and career-readiness curricula are abstract, text-heavy, and disconnected from the lived experience of the young people they're meant to serve, particularly in historically under-resourced Black and Brown communities. The result is a generation of students who can pass a financial-literacy worksheet but cannot translate that into a savings habit, a credit decision, or a career pathway. DIG LIFE was founded to close that gap between knowing and doing."
+  },
+  {
+   "title": "Need statement: California",
+   "text": "[CONFIRM: add one Long Beach / LBUSD / Los Angeles County data point with its source and year.]",
+   "market": "California",
+   "status": "Draft",
+   "note": "Placeholder. Not in the original narrative."
+  },
+  {
+   "title": "Need statement: Oklahoma",
+   "text": "[CONFIRM: add one Oklahoma City / Oklahoma data point with its source and year.]",
+   "market": "Oklahoma",
+   "status": "Draft",
+   "note": "Placeholder. The original narrative has no Oklahoma-specific content."
+  },
+  {
+   "title": "Oklahoma pilot description",
+   "text": "[CONFIRM: where the Oklahoma pilot runs, who the partners are, who it serves, and what has happened so far.]",
+   "market": "Oklahoma",
+   "status": "Draft",
+   "note": "Placeholder. The narrative only says DIG LIFE is 'piloting program expansion in Oklahoma'."
+  },
+  {
+   "title": "Why life literacy",
+   "text": "Life literacy is the practical counterpart to academic literacy: the ability to read a paycheck, build credit, set a savings goal, and navigate a career pathway with the same confidence a strong reader brings to a textbook. DIG STEP treats these as teachable, practiceable skills, not innate traits, and builds repeated, low-stakes practice into both of its tools.",
+   "market": "All",
+   "status": "Draft",
+   "note": ""
+  },
+  {
+   "title": "DIG STEP Academy",
+   "text": "DIG STEP Academy is a progressive web app (installable, no app-store dependency) that manages the full student journey: enrollment, attendance, and reward tracking.\n\nCore features:\n- 4-step student enrollment flow\n- Student dashboard: DIG Dollars balance, attendance rings, reward-tier progress\n- Facilitator admin dashboard for program staff\n- Google Forms / Apps Script integration for data collection\n- DIG Dollars reward economy with defined earning rates across five reward tiers, from Starter (500 DIG Dollars) to Champion (10,000 DIG Dollars)\n\nWhy it matters to funders: Academy gives DIG LIFE a purpose-built, branded technology platform that tracks engagement and survey responses digitally rather than relying on paper sign-in sheets. This directly supports the evaluation plan funders look for.",
+   "market": "All",
+   "status": "Draft",
+   "note": "Currency is now DIG Dollars everywhere (the original said 'Dreamz Dollars', DD). Confirm the 4-step flow and the tier amounts (500 to 10,000) still match the live Academy. Removed \"most youth-serving nonprofits lack\" and \"in real time\" (unsourced comparison).",
+   "replaces": "DIG STEP Academy is a progressive web app (installable, no app-store dependency) that manages the full student journey: enrollment, attendance, and reward tracking.\n\nCore features:\n- 4-step student enrollment flow\n- Student dashboard: DIG Dollars balance, attendance rings, reward-tier progress\n- Facilitator admin dashboard for program staff\n- Google Forms / Apps Script integration for data collection\n- DIG Dollars reward economy with defined earning rates across five reward tiers, from Starter (500 DIG Dollars) to Champion (10,000 DIG Dollars)\n\nWhy it matters to funders: Academy gives DIG LIFE something most youth-serving nonprofits lack, a purpose-built, branded technology platform that tracks engagement and outcomes in real time rather than relying on paper sign-in sheets. This directly supports the evaluation plan funders look for."
+  },
+  {
+   "title": "Game of Dreamz",
+   "text": "The Game of Dreamz is an interactive, multiplayer financial-literacy board game (browser-based, playable solo or in community rooms, up to 12 players per table) that translates the Academy's curriculum into hands-on practice. Students build toward a win condition that mirrors real financial and personal-development milestones rather than arbitrary game logic.\n\nWin condition (locked design), all three held at the same time:\n- Money: 300 DIG Dollars\n- Character: 20 Community Coins and 1 completed Complex\n- Belief: 25 STEP points and 15 Wellness points\n\nBoard: a 36-space figure-8 path. Each Complex has 4 assets. Eight Complexes are on the board: seven historic Black towns (Boley, Allensworth, Tullahassee, Langston, Rentiesville, Taft, Rosewood) and JOBA Unlimited, a 2021 Long Beach youth entrepreneurship organization.\n\nEngagement features: community chat within game rooms; deep-link room invites for easy classroom or group onboarding; multicultural avatar options reflecting the diversity of students served; Academy applicants carry into the game experience.\n\nWhy it matters to funders: the game is where financial literacy stops being a worksheet and becomes repeated, social, low-stakes decision-making practice. It is the program's strongest fit for technology/innovation and financial capability funding, because it is a genuine EdTech product, not a slide deck.",
+   "market": "All",
+   "status": "Draft",
+   "note": "Corrected from the original: it said a 32-space rectangular board, 8 historic Black towns, and 6 thematic districts. The build now has 36 spaces in a figure-8 (v02.22), 7 historic Black towns plus JOBA Unlimited, and no districts. 'Up to 12 players' comes from the game spec. Avatar count was removed because I could not verify it (the original said 42); add the current number if you confirm it."
+  },
+  {
+   "title": "Trade pathways and curriculum",
+   "text": "DIG STEP curriculum extends beyond financial literacy into exposure-based career pathways, including skilled trades, technology, and creative and entrepreneurial tracks. Sessions are designed to be facilitator-led and community-delivered. Pathway supports already in place include DIG LIFE's own Bigg Sixx Scholarship, which DIG LIFE awards to students, and the 4WheelJD workshop (partner: attorney Tiara Simmons).",
+   "market": "All",
+   "status": "Draft",
+   "note": "Corrected: the original narrative listed the Bigg Sixx Scholarship as a partnership with Damien 'Big Six' Lewis. It is DIG LIFE's own scholarship that DIG LIFE gives to students. It is not a grant or funding DIG LIFE can receive, so never list it as a funder, partner or income. Add the award amount and eligibility only if you want them used."
+  },
+  {
+   "title": "Student outcomes",
+   "text": "Intended outcomes, measured through the pre-program and exit surveys and the Academy dashboard (see Logic model):\n- Financial literacy knowledge and self-reported confidence, measured by one 1-to-5 question asked before and after\n- Attendance and program engagement, tracked through the Academy dashboard\n- Exposure to career pathways beyond traditional 4-year-college messaging, shown by the pathway students name at the start and end\n[CONFIRM: report actual results only after a cohort completes both surveys. The spring-2026 cohort has no before/after confidence result.]",
+   "market": "All",
+   "status": "Evidence needed",
+   "note": "Reworded from results ('Increased', 'Improved') to intended outcomes with how each is measured. Do not state results until the data exists.",
+   "replaces": "- Increased financial literacy knowledge and self-reported confidence\n- Improved attendance and program engagement (tracked via the Academy dashboard)\n- Exposure to career pathways beyond traditional 4-year-college messaging"
+  },
+  {
+   "title": "Family and community outcomes",
+   "text": "Intended parent and family outcomes:\n- Family engagement in student goal-setting [CONFIRM: how this is measured]\n- Access to financial literacy resources alongside their student\n\nIntended community outcomes:\n- Stronger local partnerships (schools, workforce boards, financial institutions) [CONFIRM: name partners with signed agreements]\n- A replicable, technology-enabled program model that other youth organizations could adopt [CONFIRM: licensing or replication plan]",
+   "market": "All",
+   "status": "Evidence needed",
+   "note": "Removed the claim that other Long Beach youth organizations do not have this; it cannot be verified. Reworded results as intended outcomes.",
+   "replaces": "Parent and family outcomes:\n- Increased family engagement in student goal-setting\n- Access to financial literacy resources alongside their student\n\nCommunity outcomes:\n- Stronger local partnerships (schools, workforce boards, financial institutions)\n- A replicable, technology-enabled program model other Long Beach youth organizations do not currently have"
+  },
+  {
+   "title": "Evaluation plan",
+   "text": "Outcomes are tracked through DIG STEP Academy's dashboard (attendance, reward accumulation, reward-tier progression) and through pre/post program surveys administered via Google Forms. Game of Dreamz session data (completions, win-condition achievement rates) provides an additional, lower-friction proxy for applied financial-literacy comprehension. A detailed logic model and data-collection schedule will be provided per funder request.",
+   "market": "All",
+   "status": "Draft",
+   "note": "See the Logic model section for outcomes, indicators and limits."
+  },
+  {
+   "title": "Logic model",
+   "text": "LOGIC MODEL: DIG STEP LIFE LITERACY (California and Oklahoma, same measures, reported by site)\n\nNEED\nCalifornia: [CONFIRM: cited local data, source and year]\nOklahoma: [CONFIRM: cited local data, source and year]\n\nINPUTS\nFree DIG STEP Academy app and DIG STEP: The Game of Dreamz (app and 36-space board game); students pay nothing. Staff, mentors and facilitators. School and district partners [CONFIRM: LBUSD MOU status and dates; Oklahoma partners]. $85,000 program budget [CONFIRM lines]: app $22,000; hosting and security $7,500; board game $10,000; sessions and materials $12,000; mentors and facilitators $10,000; devices $12,000; evaluation $4,500; marketing $3,000; coordination $4,000.\n\nACTIVITIES\nApplication and enrollment; Academy lessons and tools (career quiz, trades and arts plans, math and reading tools); game sessions; mentor and facilitator sessions; pre-program and exit surveys.\n\nOUTPUTS (counted now)\nStudents who applied, enrolled, took the pre-program survey and took the exit survey, with completion rates. Students by school and grade. Sessions attended, tool use and quiz takers. Game kits and devices distributed [CONFIRM: tracking method].\n\nSHORT-TERM OUTCOMES (end of program)\n1. Confidence about the future path: change in one 1-to-5 question asked the same way before and after. Target: [CONFIRM].\n2. Clearer path: share of students who name a pathway at start and at finish, share who changed it, and the student's own answer to \"Did DIG STEP change your plans?\" Target: [CONFIRM].\n3. Concrete steps taken: share reporting a scholarship applied for, a bank account, attendance, career explored, volunteering or a mentor. Target: [CONFIRM].\n4. Would recommend the program: share answering yes. Target: [CONFIRM].\n\nMEDIUM AND LONG-TERM OUTCOMES\nFinancial habits, attendance and grades, and enrollment in college, trades or work are not collected today. [CONFIRM: add a 6-month follow-up survey or district data sharing before claiming these.]\n\nHOW WE MEASURE\nPre-program and exit surveys inside the app. Analysis in the facilitator dashboard: funnel, confidence change, pathway change and steps taken, counts only, with groups under 10 hidden in school-official reports. Reported each cohort and each grant period. Owner: [CONFIRM]. Budget: $4,500 evaluation and reporting line.\n\nLIMITS TO STATE HONESTLY\nThe spring-2026 cohort has no before/after confidence result and no end pathway. Confidence change is reported only for students with the 1-to-5 question on both surveys. Answers are self-reported and there is no comparison group, so results show change, not cause. Confirm the basis of the 6,000-student count before using it in any outcome claim.",
+   "market": "All",
+   "status": "Evidence needed",
+   "note": "Built from what the Academy already collects. Targets, need statements, owner and the 6-month follow-up need your decision before this is Approved."
+  },
+  {
+   "title": "Sustainability plan",
+   "text": "DIG LIFE is building a diversified, multi-year funding base across federal, state, foundation, corporate, and individual giving channels, combined with growing earned revenue from DIG STEP Academy, the Game of Dreamz, curriculum licensing, and facilitator training. This reduces dependence on any single funding source and supports program continuity beyond any individual grant period.",
+   "market": "All",
+   "status": "Draft",
+   "note": ""
+  },
+  {
+   "title": "Budget narrative (FILL PER APPLICATION)",
+   "text": "Funds requested through [FUNDER NAME] will be allocated as follows:\n- Program facilitation and staffing costs\n- Technology development and hosting (DIG STEP Academy / Game of Dreamz)\n- Session materials and student incentives (rewards)\n- Marketing, outreach, and community recruitment\n- Program evaluation and impact reporting\n- Venue and transportation costs for community events\n\nA detailed line-item budget will be provided upon request or as part of formal application submission.",
+   "market": "All",
+   "status": "Draft",
+   "note": "Add line-item amounts for each application. The $85,000 main ask is not itemized in the files I have."
+  },
+  {
+   "title": "Certification statement (FILL PER APPLICATION)",
+   "text": "I hereby certify that the information provided in this application is true and accurate, and that DIG LIFE will comply with all applicable [FUNDER NAME] grant requirements, reporting obligations, and program delivery standards.",
+   "market": "All",
+   "status": "Draft",
+   "note": ""
+  },
+  {
+   "title": "Contact block",
+   "text": "DIG LIFE · EIN 86-3890729 · Long Beach, CA · dreamzintogoals.org · DIGOUTREACH@dreamzintogoals.org · 877.350.7140",
+   "market": "All",
+   "status": "Draft",
+   "note": ""
+  }
+ ],
+ "facts": [
+  {
+   "k": "Legal name",
+   "v": "DIG LIFE, doing business as (dba) Dreamz Into Goals",
+   "src": "Founder, Dec 4 2026",
+   "note": "Use the exact legal name from the IRS letter on forms that ask for it."
+  },
+  {
+   "k": "EIN",
+   "v": "86-3890729",
+   "src": "Master narrative",
+   "note": ""
+  },
+  {
+   "k": "Tax status",
+   "v": "501(c)(3)",
+   "src": "Master narrative",
+   "note": ""
+  },
+  {
+   "k": "Founder",
+   "v": "Eric Oba Totton",
+   "src": "Master narrative",
+   "note": ""
+  },
+  {
+   "k": "Founded",
+   "v": "2021, Long Beach, CA",
+   "src": "dreamzintogoals.org",
+   "note": ""
+  },
+  {
+   "k": "Sites",
+   "v": "California (primary), Oklahoma (expansion pilot)",
+   "src": "Master narrative",
+   "note": ""
+  },
+  {
+   "k": "Grades served",
+   "v": "6th to 12th",
+   "src": "Master narrative",
+   "note": ""
+  },
+  {
+   "k": "Reading level",
+   "v": "9th grade",
+   "src": "Master narrative",
+   "note": ""
+  },
+  {
+   "k": "Bigg Sixx Scholarship",
+   "v": "DIG LIFE's own scholarship, awarded BY DIG LIFE to students. Not a grant DIG LIFE can receive. Never list it as a funder, partner or source of income.",
+   "src": "Founder, Dec 4 2026",
+   "note": ""
+  },
+  {
+   "k": "Key partnership",
+   "v": "Long Beach Unified School District (active MOU)",
+   "src": "Master narrative",
+   "note": "[CONFIRM MOU dates]"
+  },
+  {
+   "k": "Game board",
+   "v": "36 spaces, figure-8",
+   "src": "Game spec Section 8, built v02.22",
+   "note": ""
+  },
+  {
+   "k": "Game win condition",
+   "v": "Money 300 DIG Dollars; Character 20 Community Coins + 1 completed Complex; Belief 25 STEP + 15 Wellness",
+   "src": "Game spec Section 8.7",
+   "note": ""
+  },
+  {
+   "k": "Game table size",
+   "v": "Up to 12 players per table",
+   "src": "Game spec",
+   "note": ""
+  },
+  {
+   "k": "Historic Black towns on board",
+   "v": "Seven, plus JOBA Unlimited (not a historic town)",
+   "src": "Asset audit v01.39",
+   "note": ""
+  },
+  {
+   "k": "Students served",
+   "v": "6,000 students (as of December 2026)",
+   "src": "Founder, Dec 4 2026",
+   "note": "Earlier website reports showed 1,900, 3,600 and 4,800 for earlier years. [CONFIRM before sending: whether 6,000 is cumulative or unique students, since when, and how counted. Funders may ask.]"
+  },
+  {
+   "k": "Main ask",
+   "v": "$85,000 (app, 25 game kits, student technology, mentors, evaluation)",
+   "src": "dreamzintogoals.org",
+   "note": "[CONFIRM line items]"
+  },
+  {
+   "k": "Contact",
+   "v": "DIGOUTREACH@dreamzintogoals.org · 877.350.7140 · 65 Pine Ave #417, Long Beach, CA 90802",
+   "src": "dreamzintogoals.org",
+   "note": ""
+  }
+ ],
+ "docs": [
+  "IRS 501(c)(3) determination letter",
+  "W-9",
+  "Board list with bios",
+  "Current-year organizational budget",
+  "Most recent year-end financials or Form 990",
+  "Audit (when available)",
+  "DIG STEP program budget ($85,000 ask)",
+  "Letters of support (LBUSD, partners)",
+  "Logic model and data-collection schedule",
+  "Logo and program photos"
+ ]
+}

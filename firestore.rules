@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function member() { return signedIn() && exists(/databases/$(database)/documents/team/$(myEmail())); }
+    function admin() { return member() && get(/databases/$(database)/documents/team/$(myEmail())).data.role == 'admin'; }
+
+    // A signed-in person may read only their own team doc (that is how the app checks access).
+    match /team/{email} {
+      allow read: if member() || (signedIn() && myEmail() == email);
+      allow write: if admin();
+    }
+    match /grants/{id} {
+      allow read, create, update: if member();
+      allow delete: if admin();
+    }
+    match /finds/{id} {
+      allow read, write: if member();
+    }
+    match /meta/{id} {
+      allow read: if member();
+      allow write: if admin();
+    }
+  }
+}
