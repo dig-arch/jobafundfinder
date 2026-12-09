@@ -175,7 +175,7 @@ function renderAll() { if (!S.me) return; renderMine(); fillFilters(); renderPip
 
 
 /* ---------- funding gap tracker ---------- */
-const BUDGET0 = [["pub", "Publishing and books", 0], ["game", "Games (Life Literacy: Game of Dreamz)", 0], ["luma", "Luma Life Spa", 0], ["ops", "General operations", 0]];
+const BUDGET0 = [["pub", "Publishing and books (printing, store, distribution)", 0], ["mkt", "Marketing and launch", 0], ["legal", "Legal and IP (trademarks, copyright, accountant)", 0], ["audio", "Audiobook production", 0], ["game", "Games", 0], ["luma", "Luma Life Spa", 0], ["ops", "General operations", 0]];
 const budgetLines = () => { const m = S.meta.find(x => x.id === "budget"); return (m && m.lines && m.lines.length ? m.lines : BUDGET0.map(([id, name, amount]) => ({ id, name, amount }))); };
 const usd = n => "$" + Math.round(Number(n) || 0).toLocaleString();
 const allocOf = (x, id) => Number((x.alloc || {})[id]) || 0;

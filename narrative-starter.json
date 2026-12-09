@@ -2,23 +2,23 @@
  "sections": [
   {
    "title": "Company overview (one paragraph)",
-   "text": "JOBA Unlimited LLC is a family-run, Oklahoma-based for-profit company, about two years old, with two owners. It publishes children's and middle-grade books, builds a free life-skills game, and is developing a wellness line. Its mission is to help disenfranchised and mixed kids see themselves as powerful. [CONFIRM: city, state of registration, EIN, and the date JOBA was formed.]",
+   "text": "JOBA Unlimited LLC is a family-run Oklahoma limited liability company, formed October 31, 2024, with two members who each own 50%. It is the parent company that owns the intellectual property and sells as the seller of record. Its first active division is Publishing and Books (the middle-grade novel Earning Stripes by Eric Oba Totton); Games and Luma Life Spa are planned divisions. Its mission is to help disenfranchised and mixed kids see themselves as powerful. [CONFIRM: city, which launch drops have happened, and current revenue.]",
    "market": "All",
    "status": "Evidence needed",
    "note": "Mission and divisions come from jobaunlimited.com. Confirm legal details before sending."
   },
   {
    "title": "Publishing and Books",
-   "text": "JOBA publishes Earning Stripes by Eric Oba Totton, an upper-middle-grade adventure available as Kindle, paperback and hardcover, with an Illustration Companion and an audiobook. A second novel, HAZED, for older readers, is planned for winter 2026. [CONFIRM: copies sold, reviews, and the date each format launched.]",
+   "text": "JOBA publishes Earning Stripes by Eric Oba Totton, an upper-middle-grade adventure sold as Kindle, paperback and hardcover, with an Illustration Companion and a planned audiobook. Books sell through Amazon, wide ebook retailers and the JOBA store on Payhip. A second novel, HAZED, for older readers, is planned. [CONFIRM: copies sold, launch dates of each format and drop, and current prices. The website and the launch brief list different prices.]",
    "market": "All",
    "status": "Evidence needed"
   },
   {
    "title": "Games: Life Literacy: Game of Dreamz",
-   "text": "JOBA offers Life Literacy: Game of Dreamz, a free life-skills game covering budgeting, credit, health and career pathways. It is playable on the web, and a mobile version is planned. [CONFIRM: number of players, how the game is licensed to schools, and what the mobile release needs.]",
+   "text": "JOBA lists Life Literacy: Game of Dreamz, a free life-skills game covering budgeting, credit, health and career pathways, playable on the web, with a mobile version planned. The launch brief also plans an Earning Stripes online game. [CONFIRM: which game is JOBA's own and which belongs to the nonprofit DIG LIFE, how the game is licensed to schools, and player numbers.]",
    "market": "All",
    "status": "Evidence needed",
-   "note": "Do not claim learning outcomes without evidence."
+   "note": "Do not claim learning outcomes without evidence. Check who owns the game before applying."
   },
   {
    "title": "Luma Life Spa",
@@ -29,13 +29,13 @@
   },
   {
    "title": "Relationship to DIG LIFE (disclose when asked)",
-   "text": "JOBA donates 20% of net book proceeds to DIG STEP Academy, a free youth program run by the nonprofit DIG LIFE, which Eric Oba Totton also founded and directs. JOBA and DIG LIFE are separate organizations with separate finances. A cost is never requested from two funders. [CONFIRM: how the 20% is paid and recorded.]",
+   "text": "JOBA gives DIG LIFE, a 501(c)(3) nonprofit that runs the free DIG STEP Academy, 20% of book royalties and net proceeds. Eric Oba Totton founded and directs DIG LIFE and is also a member of JOBA. The two organizations are separate and keep separate finances. On JOBA's store, supporter bundles are purchases, not tax-deductible donations; deductible giving goes to DIG LIFE directly. A cost is never requested from two funders. [CONFIRM: how the accountant structures the payment to DIG LIFE.]",
    "market": "All",
    "status": "Evidence needed"
   },
   {
    "title": "Use of funds",
-   "text": "[CONFIRM: for each request, list the cost lines the money pays for, the amount of each, and what JOBA contributes itself.]",
+   "text": "Typical costs JOBA needs funded: trademark filings for EARNING STRIPES and KAMAU and copyright registration with an IP attorney; an accountant to set up the payment to DIG LIFE; audiobook production and narration; launch marketing and advertising; the website and store; contest terms and legal review. [CONFIRM: dollar amount for each line and what JOBA pays itself. Fill this per funder.]",
    "market": "All",
    "status": "Evidence needed",
    "note": "Fill this per funder. Do not reuse another organization's budget."
@@ -49,10 +49,17 @@
   },
   {
    "title": "Ownership and certifications",
-   "text": "JOBA is owned 50/50 by two owners. [CONFIRM: any certifications held, and which owner would qualify for any ownership-based program. Several programs require 51% or more.]",
+   "text": "JOBA is owned 50/50 by two members. [CONFIRM: any certifications held, which member would qualify for an ownership-based program, and whether the operating agreement has been signed. Several programs require 51% or more.]",
    "market": "All",
    "status": "Evidence needed",
-   "note": "Check each program's own wording."
+   "note": "The operating agreement on file is unsigned and its capital contributions are blank. Many lenders and funders ask for a signed copy."
+  },
+  {
+   "title": "AI disclosure (publishing)",
+   "text": "The text of Earning Stripes is fully human-written. The final book illustrations are mixed works that began as human-drawn originals and were AI-assisted; dated originals are kept as provenance. JOBA discloses AI assistance. [CONFIRM: exact wording to use, and whether each funder or retailer accepts AI-assisted artwork.]",
+   "market": "All",
+   "status": "Evidence needed",
+   "note": "Some author and arts programs exclude AI-assisted work. Check each program's rules before applying."
   }
  ],
  "facts": [
@@ -61,18 +68,6 @@
    "v": "JOBA Unlimited LLC",
    "src": "Founder, Dec 9 2026",
    "note": "Use the exact name on state filings."
-  },
-  {
-   "k": "Entity type",
-   "v": "For-profit LLC, about 2 years old, two owners (50/50)",
-   "src": "Founder, Dec 9 2026",
-   "note": ""
-  },
-  {
-   "k": "Base",
-   "v": "Oklahoma",
-   "src": "Founder, Dec 9 2026",
-   "note": "Confirm city."
   },
   {
    "k": "Annual revenue",
@@ -105,20 +100,40 @@
    "note": ""
   },
   {
-   "k": "EIN",
-   "v": "[CONFIRM]",
-   "src": "",
+   "k": "Entity",
+   "v": "Oklahoma LLC, formed October 31, 2024; two members, 50% each; taxed as a partnership (Form 1065)",
+   "src": "Articles of Organization, operating agreement draft, IRS notice",
+   "note": "Operating agreement is unsigned. Do not state it as signed."
+  },
+  {
+   "k": "Seller of record",
+   "v": "JOBA Unlimited LLC owns the IP and is the seller of record",
+   "src": "Launch brief v4",
    "note": ""
+  },
+  {
+   "k": "Giving model",
+   "v": "20% of book royalties and net proceeds to DIG LIFE",
+   "src": "Launch brief v4",
+   "note": "Accountant to structure the payment before it is claimed publicly."
+  },
+  {
+   "k": "Fact to add by admin",
+   "v": "EIN and mailing address: add here after signing in, not in the code",
+   "src": "IRS CP 575 B letter",
+   "note": "The code files are public, so keep these out of them."
   }
  ],
  "docs": [
-  "Operating agreement",
-  "EIN confirmation letter (IRS CP 575 or 147C)",
+  "Operating agreement (SIGNED by both members; the copy on file is unsigned)",
+  "EIN confirmation letter (IRS CP 575 B) and fix of the name shown on it",
   "W-9",
-  "Oklahoma Secretary of State good-standing certificate",
+  "Oklahoma Secretary of State certificate of LLC and good-standing certificate",
   "Business bank statements (last 3 to 12 months)",
-  "Tax return or profit and loss statement (last year)",
-  "Sales reports (Amazon, Payhip, other)",
-  "Certification letters, if any (women-owned, minority-owned, other)"
+  "Partnership return (Form 1065) or profit and loss statement (last year)",
+  "Sales reports (Amazon KDP, Payhip, other)",
+  "Trademark filings for EARNING STRIPES and KAMAU, once filed",
+  "Certification letters, if any",
+  "AI-use disclosure statement for artwork"
  ]
 }
